@@ -1,0 +1,396 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Adyan Detailing Co.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Montserrat',sans-serif;
+color:white;
+scroll-behavior:smooth;
+
+background:
+radial-gradient(circle at 20% 20%, rgba(255,255,255,0.05) 1px, transparent 1px),
+radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 1px, transparent 1px),
+linear-gradient(270deg,#081735,#003b6f,#00eaff,#081735);
+
+background-size:60px 60px,60px 60px,600% 600%;
+animation:bgMove 16s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+header{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+}
+
+.logo{
+height:120px;
+display:block;
+margin-bottom:20px;
+}
+
+header h1{
+font-size:3.5em;
+letter-spacing:2px;
+}
+
+header p{
+font-size:1.3em;
+margin-top:10px;
+margin-bottom:30px;
+color:#00eaff;
+}
+
+.btn{
+background:#00eaff;
+color:#081735;
+padding:14px 30px;
+border-radius:10px;
+border:none;
+font-weight:700;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.07);
+box-shadow:0 0 15px #00eaff;
+}
+
+section{
+padding:90px 20px;
+max-width:1100px;
+margin:auto;
+border-top:1px solid rgba(0,234,255,0.25);
+}
+
+section h2{
+text-align:center;
+font-size:2.2em;
+margin-bottom:40px;
+color:#00eaff;
+}
+
+.services{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+}
+
+.card{
+background:rgba(0,0,70,0.6);
+padding:25px;
+border-radius:18px;
+border:1px solid #00eaff;
+flex:1 1 250px;
+text-align:center;
+
+opacity:0;
+transform:translateY(60px);
+transition:0.6s;
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 18px #00eaff;
+}
+
+.price{
+font-weight:700;
+margin-bottom:10px;
+}
+
+.popular{
+background:gold;
+color:black;
+padding:4px 10px;
+border-radius:6px;
+font-size:0.8em;
+}
+
+.premium{
+background:#00ffbf;
+color:black;
+padding:4px 10px;
+border-radius:6px;
+font-size:0.8em;
+}
+
+ul{
+margin-top:10px;
+text-align:left;
+}
+
+li{
+margin-bottom:6px;
+}
+
+form{
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:14px;
+background:rgba(0,0,60,0.7);
+padding:35px;
+border-radius:20px;
+border:1px solid #00eaff;
+}
+
+input,select{
+padding:12px;
+border-radius:8px;
+border:none;
+}
+
+.calendar{
+text-align:center;
+margin:20px 0;
+}
+
+.days{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+justify-content:center;
+}
+
+.days button{
+padding:10px 16px;
+border-radius:8px;
+border:none;
+font-weight:600;
+}
+
+.available{
+background:#00eaff;
+color:#081735;
+cursor:pointer;
+}
+
+.unavailable{
+background:#444;
+color:#999;
+}
+
+.selected{
+box-shadow:0 0 10px #00eaff;
+}
+
+footer{
+text-align:center;
+padding:25px;
+border-top:1px solid #00eaff;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<img src="logo.png" style="height:150px;border:3px solid red;">
+
+<h1>Adyan Detailing Co.</h1>
+<p>Driven by Detail</p>
+
+<button class="btn" onclick="scrollToPackages()">View Packages</button>
+
+</header>
+
+<section id="services">
+
+<h2>Our Packages</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>Interior Only</h3>
+<div class="price">£15</div>
+<ul>
+<li>Seat vacuum</li>
+<li>Dashboard wipe</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Exterior Only</h3>
+<div class="price">£20</div>
+<ul>
+<li>Full wash</li>
+<li>Wheel clean</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Interior + Exterior <span class="popular">Popular</span></h3>
+<div class="price">£30</div>
+<ul>
+<li>Interior vacuum</li>
+<li>Dashboard clean</li>
+<li>Exterior wash</li>
+<li>Wheel detail</li>
+<li>Window clean</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Mini Valet</h3>
+<div class="price">£40</div>
+<ul>
+<li>Interior vacuum</li>
+<li>Exterior wash</li>
+<li>Wheel clean</li>
+<li>Quick polish</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Full Valet <span class="premium">Premium</span></h3>
+<div class="price">£50</div>
+<ul>
+<li>Deep interior clean</li>
+<li>Exterior wash</li>
+<li>Full polish</li>
+<li>Wheel detailing</li>
+<li>Window clean</li>
+</ul>
+</div>
+
+</div>
+
+</section>
+
+<section id="booking">
+
+<h2>Book a Detail</h2>
+
+<form action="https://formsubmit.co/adyan.ahmed2023@gmail.com" method="POST">
+
+<input type="hidden" name="_subject" value="New Booking - Adyan Detailing">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+
+<input type="hidden" name="Selected Day" id="selectedDay">
+
+<input type="text" name="Name" placeholder="Name" required>
+<input type="email" name="Email" placeholder="Email" required>
+<input type="tel" name="Phone" placeholder="Phone Number" required>
+<input type="number" name="Age" placeholder="Age" required>
+
+<select name="Car Type" required>
+<option value="">Car Type</option>
+<option>Sedan</option>
+<option>SUV</option>
+<option>4x4</option>
+</select>
+
+<div class="calendar">
+
+<p>Select a day</p>
+
+<div class="days">
+
+<button type="button" class="available" data-day="Monday">Mon</button>
+<button type="button" class="available" data-day="Tuesday">Tue</button>
+<button type="button" class="available" data-day="Wednesday">Wed</button>
+
+<button class="unavailable" disabled>Thu</button>
+<button class="unavailable" disabled>Fri</button>
+
+<button type="button" class="available" data-day="Saturday">Sat</button>
+<button type="button" class="available" data-day="Sunday">Sun</button>
+
+</div>
+
+</div>
+
+<select name="Time" required>
+<option value="">Select Time</option>
+<option>12:00</option>
+<option>13:00</option>
+<option>14:00</option>
+<option>15:00</option>
+<option>16:00</option>
+<option>17:00</option>
+<option>18:00</option>
+</select>
+
+<input type="submit" value="Submit Booking" class="btn">
+
+</form>
+
+</section>
+
+<footer>
+
+Call / WhatsApp: +44 7942281474  
+<br><br>
+© 2026 Adyan Detailing Co.
+
+</footer>
+
+<script>
+
+function scrollToPackages(){
+document.getElementById("services").scrollIntoView({behavior:"smooth"});
+}
+
+const cards=document.querySelectorAll(".card")
+
+window.addEventListener("scroll",()=>{
+cards.forEach(card=>{
+const cardTop=card.getBoundingClientRect().top
+if(cardTop < window.innerHeight-100){
+card.classList.add("show")
+}
+})
+})
+
+document.querySelectorAll(".available").forEach(btn=>{
+btn.onclick=()=>{
+document.querySelectorAll(".available").forEach(b=>b.classList.remove("selected"))
+btn.classList.add("selected")
+
+document.getElementById("selectedDay").value = btn.dataset.day
+}
+})
+
+</script>
+
+</body>
+</html>
+
